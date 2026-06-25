@@ -1,0 +1,146 @@
+{
+  "map3d": {
+    "scene": {
+      "center": {
+        "lng": 120.57254629,
+        "lat": 31.25132687,
+        "alt": 2200,
+        "heading": 0,
+        "pitch": -55
+      },
+      "scene3DOnly": false,
+      "shadows": false,
+      "removeDblClick": true,
+      "sceneMode": 3,
+      "showSun": true,
+      "showMoon": true,
+      "showSkyBox": true,
+      "showSkyAtmosphere": true,
+      "fog": true,
+      "fxaa": true,
+      "requestRenderMode": true,
+      "globe": {
+        "depthTestAgainstTerrain": false,
+        "baseColor": "#34524e",
+        "showGroundAtmosphere": true,
+        "enableLighting": false
+      },
+      "cameraController": {
+        "zoomFactor": 3.0,
+        "minimumZoomDistance": 1,
+        "maximumZoomDistance": 50000000,
+        "enableRotate": true,
+        "enableTranslate": true,
+        "enableTilt": true,
+        "enableZoom": true,
+        "enableCollisionDetection": true,
+        "minimumCollisionTerrainHeight": 15000
+      }
+    },
+    "control": {
+      "homeButton": true,
+      "baseLayerPicker": true,
+      "zoom": true,
+      "sceneModePicker": false,
+      "vrButton": false,
+      "fullscreenButton": false,
+      "navigationHelpButton": false,
+      "animation": false,
+      "timeline": false,
+      "infoBox": false,
+      "geocoder": false,
+      "selectionIndicator": false,
+      "defaultContextMenu": false,
+      "mouseDownView": false
+    },
+    "templateValues": {
+      "dataServer": "//data.mars3d.cn",
+      "gltfServerUrl": "//data.mars3d.cn/gltf"
+    },
+    "terrain": {
+      "url": "//data.mars3d.cn/terrain",
+      "show": false
+    },
+    "basemaps": [
+      {
+        "id": 10,
+        "name": "地图底图",
+        "type": "group"
+      },
+      {
+        "id": 2021,
+        "pid": 10,
+        "name": "正射影像底图",
+        "icon": "./assets/images/tdt_img.png",
+        "type": "group",
+        "layers": [
+          {
+            "name": "影像",
+            "type": "tdt",
+            "layer": "img_d"
+          },
+          {
+            "name": "注记",
+            "type": "tdt",
+            "layer": "img_z"
+          }
+        ],
+        "show": true
+      },
+      {
+        "pid": 10,
+        "name": "电子地图",
+        "icon": "./assets/images/tdt_vec.png",
+        "type": "group",
+        "layers": [
+          {
+            "name": "底图",
+            "type": "tdt",
+            "layer": "vec_d"
+          },
+          {
+            "name": "注记",
+            "type": "tdt",
+            "layer": "vec_z"
+          }
+        ]
+      },
+      {
+        "pid": 10,
+        "name": "高德影像",
+        "type": "group",
+        "icon": "./assets/images/gaode_img.png",
+        "layers": [
+          {
+            "name": "影像",
+            "type": "gaode",
+            "layer": "img_d"
+          },
+          {
+            "name": "注记",
+            "type": "gaode",
+            "layer": "img_z"
+          }
+        ]
+      }
+    ]
+  },
+  "reservedLayers": [
+    {
+      "id": "campus-3dtiles",
+      "label": "苏州科技大学石湖校区三维模型",
+      "type": "3DTiles",
+      "url": "/sust-campus/assets/3dtiles/gaojingdu/tileset.json",
+      "enabled": false,
+      "remark": "Pix4D 倾斜摄影模型转换为 3D Tiles 后放入该目录即可接入。"
+    },
+    {
+      "id": "campus-orthophoto",
+      "label": "无人机正射影像瓦片",
+      "type": "xyz",
+      "url": "/sust-campus/assets/orthophoto/sust-shihu/{z}/{x}/{y}.png",
+      "enabled": false,
+      "remark": "后续如导出正射影像瓦片，可替换当前在线影像底图。"
+    }
+  ]
+}

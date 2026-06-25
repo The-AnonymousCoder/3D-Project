@@ -1,0 +1,496 @@
+﻿{
+  "map3d": {
+    "scene": {
+      "center": {
+        "lng": 120.457382223,
+        "lat": 31.101,
+        "alt": 2050,
+        "heading": 0,
+        "pitch": -40
+      },
+      "scene3DOnly": false,
+      "shadows": false,
+      "removeDblClick": true,
+      "sceneMode": 3,
+      "showSun": true,
+      "showMoon": true,
+      "showSkyBox": true,
+      "showSkyAtmosphere": true,
+      "fog": true,
+      "fxaa": true,
+      "requestRenderMode": true,
+      "globe": {
+        "depthTestAgainstTerrain": false,
+        "baseColor": "#546a53",
+        "showGroundAtmosphere": true,
+        "enableLighting": false
+      },
+      "cameraController": {
+        "zoomFactor": 3.0,
+        "minimumZoomDistance": 1,
+        "maximumZoomDistance": 50000000,
+        "enableRotate": true,
+        "enableTranslate": true,
+        "enableTilt": true,
+        "enableZoom": true,
+        "enableCollisionDetection": true,
+        "minimumCollisionTerrainHeight": 15000
+      }
+    },
+    "control": {
+      "homeButton": true,
+      "baseLayerPicker": true,
+      "zoom": true,
+      "sceneModePicker": false,
+      "vrButton": false,
+      "fullscreenButton": false,
+      "navigationHelpButton": false,
+      "animation": false,
+      "timeline": false,
+      "infoBox": false,
+      "geocoder": false,
+      "selectionIndicator": false,
+      "defaultContextMenu": false,
+      "mouseDownView": false
+    },
+    "templateValues": {
+      "dataServer": "//data.mars3d.cn",
+      "gltfServerUrl": "//data.mars3d.cn/gltf"
+    },
+    "terrain": {
+      "url": "//data.mars3d.cn/terrain",
+      "show": false
+    },
+    "basemaps": [
+      {
+        "id": 10,
+        "name": "地图底图",
+        "type": "group"
+      },
+      {
+        "id": 2021,
+        "pid": 10,
+        "name": "天地图影像",
+        "icon": "./assets/images/tdt_img.png",
+        "type": "group",
+        "layers": [
+          {
+            "name": "底图",
+            "type": "tdt",
+            "layer": "img_d"
+          },
+          {
+            "name": "注记",
+            "type": "tdt",
+            "layer": "img_z"
+          }
+        ],
+        "show": true
+      },
+      {
+        "pid": 10,
+        "name": "天地图电子",
+        "icon": "./assets/images/tdt_vec.png",
+        "type": "group",
+        "layers": [
+          {
+            "name": "底图",
+            "type": "tdt",
+            "layer": "vec_d"
+          },
+          {
+            "name": "注记",
+            "type": "tdt",
+            "layer": "vec_z"
+          }
+        ]
+      },
+      {
+        "pid": 10,
+        "name": "高德影像",
+        "type": "group",
+        "icon": "./assets/images/gaode_img.png",
+        "layers": [
+          {
+            "name": "底图",
+            "type": "gaode",
+            "layer": "img_d"
+          },
+          {
+            "name": "注记",
+            "type": "gaode",
+            "layer": "img_z"
+          }
+        ]
+      },
+      {
+        "pid": 10,
+        "name": "高德电子",
+        "type": "gaode",
+        "icon": "./assets/images/gaode_vec.png",
+        "layer": "vec"
+      },
+      {
+        "pid": 10,
+        "name": "百度影像",
+        "type": "group",
+        "icon": "./assets/images/bd-img.png",
+        "layers": [
+          {
+            "name": "底图",
+            "type": "baidu",
+            "layer": "img_d"
+          },
+          {
+            "name": "注记",
+            "type": "baidu",
+            "layer": "img_z"
+          }
+        ]
+      },
+      {
+        "pid": 10,
+        "name": "百度电子",
+        "icon": "./assets/images/bd-vec.png",
+        "type": "baidu",
+        "layer": "vec"
+      }
+    ]
+  },
+  "baseLayers": [
+    {
+      "id": "1",
+      "label": "村界",
+      "type": "Village",
+      "url": "{VITE_SERVICE_URL}/village/getAll"
+    },
+    {
+      "id": "2",
+      "label": "牛桥村三维模型",
+      "type": "3DTiles",
+      "url": "{VITE_TILESET_HOST}/tileset.json"
+    }
+  ],
+  "businessLayers": [
+    {
+      "id": "3",
+      "label": "自然村",
+      "type": "HouseBase",
+      "url": "{VITE_SERVICE_URL}/house-base/getAll",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "3-1",
+      "label": "标注",
+      "type": "Label",
+      "url": "{VITE_SERVICE_URL}/point-label/getAll",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "4",
+      "label": "宅基地",
+      "type": "House",
+      "url": "{VITE_SERVICE_URL}/house/getHouseGeoList",
+      "visible": false,
+      "checked": true
+    },
+    {
+      "id": "5",
+      "label": "党支部",
+      "type": "PartyBranch",
+      "url": "{VITE_SERVICE_URL}/party-branch/getAll",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "6",
+      "label": "网格",
+      "type": "Grid",
+      "url": "{VITE_SERVICE_URL}/grid/getAll",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "6-1",
+      "label": "第一网格",
+      "type": "Grid1",
+      "url": "{VITE_SERVICE_URL}/grid/getAll?name=第一网格",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "6-2",
+      "label": "第二网格",
+      "type": "Grid2",
+      "url": "{VITE_SERVICE_URL}/grid/getAll?name=第二网格",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "6-3",
+      "label": "第三网格",
+      "type": "Grid3",
+      "url": "{VITE_SERVICE_URL}/grid/getAll?name=第三网格",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "6-4",
+      "label": "第四网格",
+      "type": "Grid4",
+      "url": "{VITE_SERVICE_URL}/grid/getAll?name=第四网格",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "7",
+      "label": "户主",
+      "type": "Host",
+      "url": "{VITE_SERVICE_URL}/house/getAllHosts",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8",
+      "label": "党员户",
+      "type": "PartyMember",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-1",
+      "label": "三渡里党员",
+      "type": "PartyMember1",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=三渡里党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-2",
+      "label": "梅园党员",
+      "type": "PartyMember2",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=梅园党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-3",
+      "label": "小渡里党员",
+      "type": "PartyMember3",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=小渡里党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-4",
+      "label": "渔业新村党员",
+      "type": "PartyMember5",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=渔业新村党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-5",
+      "label": "庙桥党员",
+      "type": "PartyMember5",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=庙桥党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-6",
+      "label": "荡家漾党员",
+      "type": "PartyMember6",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=荡家漾党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-7",
+      "label": "后街党员",
+      "type": "PartyMember7",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=后街党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-8",
+      "label": "南浜党员",
+      "type": "PartyMember8",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=南浜党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-9",
+      "label": "周家弄党员",
+      "type": "PartyMember9",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=周家弄党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-10",
+      "label": "道士弄党员",
+      "type": "PartyMember10",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=道士弄党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-11",
+      "label": "秧桥党员",
+      "type": "PartyMember11",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=秧桥党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-12",
+      "label": "东浜党员",
+      "type": "PartyMember12",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=东浜党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-13",
+      "label": "西浜党员",
+      "type": "PartyMember13",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=西浜党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-14",
+      "label": "田渡里党员",
+      "type": "PartyMember14",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=田渡里党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "8-15",
+      "label": "方庄党员",
+      "type": "PartyMember15",
+      "url": "{VITE_SERVICE_URL}/house/getPartyMemberGeoList?partyBranchName=方庄党支部",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "9",
+      "label": "军人户",
+      "type": "MilitaryPop",
+      "url": "{VITE_SERVICE_URL}/house/getMilitaryGeoList",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "10",
+      "label": "残疾户",
+      "type": "DisabledPop",
+      "url": "{VITE_SERVICE_URL}/house/getDisabledGeoList",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "11",
+      "label": "低保户",
+      "type": "GuaranteePop",
+      "url": "{VITE_SERVICE_URL}/house/getGuaranteeGeoList",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "12",
+      "label": "独居户",
+      "type": "LonelyPop",
+      "url": "{VITE_SERVICE_URL}/house/getLonelyGeoList",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "13",
+      "label": "少数民族",
+      "type": "MinorityPop",
+      "url": "{VITE_SERVICE_URL}/house/getMinorityGeoList",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "14",
+      "label": "赋色区域",
+      "type": "ColorRegion",
+      "url": "{VITE_SERVICE_URL}/color-region/getAll",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "15",
+      "label": "小作坊",
+      "type": "SmallWorkshop",
+      "url": "{VITE_SERVICE_URL}/small-workshop/getAll",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "16",
+      "label": "九小场所",
+      "type": "NinePlace",
+      "url": "{VITE_SERVICE_URL}/nine-place/getAll",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "17",
+      "label": "第一网格",
+      "type": "GridManage1",
+      "url": "{VITE_SERVICE_URL}/grid-manage/getAll?name=第一网格",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "18",
+      "label": "第二网格",
+      "type": "GridManage2",
+      "url": "{VITE_SERVICE_URL}/grid-manage/getAll?name=第二网格",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "19",
+      "label": "第三网格",
+      "type": "GridManage3",
+      "url": "{VITE_SERVICE_URL}/grid-manage/getAll?name=第三网格",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "20",
+      "label": "第四网格",
+      "type": "GridManage4",
+      "url": "{VITE_SERVICE_URL}/grid-manage/getAll?name=第四网格",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "21",
+      "label": "第五网格",
+      "type": "GridManage5",
+      "url": "{VITE_SERVICE_URL}/grid-manage/getAll?name=第五网格",
+      "visible": true,
+      "checked": false
+    },
+    {
+      "id": "22",
+      "label": "第六网格",
+      "type": "GridManage6",
+      "url": "{VITE_SERVICE_URL}/grid-manage/getAll?name=第六网格",
+      "visible": true,
+      "checked": false
+    }
+  ]
+}
