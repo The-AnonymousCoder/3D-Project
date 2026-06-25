@@ -5,6 +5,14 @@ node_modules/
 dist/
 .target/
 
+# Deployed asset directories (built bundles, may contain secrets)
+校园三维建模展示/campus-deploy/assets/
+校园三维建模展示/campus-deploy/mars3d-cesium/
+校园三维建模展示/campus-deploy/public/assets/
+校园三维建模展示/sust-campus-fe/public/assets/
+牛桥村/牛桥村项目部署/digital-village-niuqiao/assets/
+牛桥村/牛桥村项目部署/digital-village-niuqiao/mars3d-cesium/
+
 # Environment files (contain secrets)
 .env.development
 .env.production
@@ -19,12 +27,23 @@ __pycache__/
 .vscode/
 .idea/
 
+# Log files
+*.log
+logs/
+
+# Java build output
+*.jar
+target/
+*.class
+
 # Large zip/binary archives
 *.zip
-*.jar
 
 # Large videos
 *.mp4
+
+# Directory junctions (NTFS reparse points)
+sust-campus
 
 # OS
 .DS_Store
