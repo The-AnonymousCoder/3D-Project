@@ -1,8 +1,9 @@
 # Dependencies
 node_modules/
 
-# Build output
-dist/
+# Build output — only block built bundles with secrets, not config/html/data
+dist/**/assets/
+dist/**/mars3d-cesium/
 .target/
 
 # Deployed asset directories (built bundles, may contain secrets)
