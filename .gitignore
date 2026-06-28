@@ -1,16 +1,25 @@
 # Dependencies
 node_modules/
 
-# Build output — only block built bundles with secrets, not config/html/data
-dist/**/assets/
+# Build output — block JS/CSS references to built assets (Mapbox tokens in mars3d bundle)
+dist/**/assets/*.js
+dist/**/assets/*.css
+dist/**/assets/*.png
+dist/**/assets/*.woff
+dist/**/assets/*.woff2
+dist/**/assets/*.ttf
+dist/**/assets/*.eot
+dist/**/assets/*.svg
+dist/**/assets/TimelineIcons.png
+!dist/**/assets/images/
+!dist/**/assets/3dtiles/
 dist/**/mars3d-cesium/
+packages/
 .target/
 
 # Deployed asset directories (built bundles, may contain secrets)
 校园三维建模展示/campus-deploy/assets/
 校园三维建模展示/campus-deploy/mars3d-cesium/
-校园三维建模展示/campus-deploy/public/assets/
-校园三维建模展示/sust-campus-fe/public/assets/
 牛桥村/牛桥村项目部署/digital-village-niuqiao/assets/
 牛桥村/牛桥村项目部署/digital-village-niuqiao/mars3d-cesium/
 

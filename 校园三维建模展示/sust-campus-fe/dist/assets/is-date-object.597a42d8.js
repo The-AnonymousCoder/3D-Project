@@ -1,0 +1,1 @@
+import{r as D}from"./call-bound.e3d28668.js";import{r as f}from"./has-tostringtag.678e71c9.js";var r,a;function l(){if(a)return r;a=1;var e=D(),o=e("Date.prototype.getDay"),n=function(t){try{return o(t),!0}catch{return!1}},i=e("Object.prototype.toString"),c="[object Date]",s=f()();return r=function(t){return typeof t!="object"||t===null?!1:s?n(t):i(t)===c},r}export{l as r};

@@ -1,0 +1,1 @@
+import{d as t}from"./pinia.ff12fa59.js";const i=t("menu",{state:()=>({activeMenuId:""}),getters:{getActiveMenuId(){return this.activeMenuId}},actions:{setActiveMenuId(e){this.activeMenuId=e}}});export{i as u};
